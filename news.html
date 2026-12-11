@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости — Точка Кипения</title>
+    <meta name="description" content="События и новинки ресторана «Точка Кипения».">
+    <link rel="stylesheet" href="css/base.css?v=20261212s">
+    <link rel="stylesheet" href="css/layout.css?v=20261212s">
+    <link rel="stylesheet" href="css/components.css?v=20261212s">
+    <link rel="stylesheet" href="css/sections.css?v=20261212s">
+    <link rel="stylesheet" href="css/responsive.css?v=20261212s">
+    <link rel="stylesheet" href="css/custom.css?v=20261212s">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+<header class="header scrolled" id="header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="Точка Кипения">
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+        </button>
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="news.html" class="active">Новости</a></li>
+                <li><a href="promotions.html">Акции</a></li>
+                <li><a href="banquet.html">Банкет</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="#" class="btn-outline cart-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge" style="display:none">0</span></a>
+            <a href="login.html" class="btn-outline">Войти</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>Новости</h1>
+            <p>События и новинки ресторана Точка Кипения</p>
+        </div>
+    </section>
+
+    <section class="news-section">
+        <div class="container">
+            <div class="news-grid" id="newsGrid"></div>
+        </div>
+    </section>
+</main>
+
+<!-- Модалка новости -->
+<div class="modal-overlay" id="newsModal">
+    <div class="modal-box news-modal-box">
+        <button class="modal-close" type="button" id="closeNewsModal">&times;</button>
+        <img class="modal-image" id="nmImage" src="" alt="">
+        <span class="news-date" id="nmDate"></span>
+        <h2 id="nmTitle"></h2>
+        <p id="nmText"></p>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <p>© <span id="copyYear">2026</span> Точка Кипения — ресторан премиум-кухни</p>
+            <p>Производственная практика ПМ.09 · Гумиров Р. Р.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/app.js?v=20261212s"></script>
+<script src="js/cart.js?v=20261212s"></script>
+<script src="js/news.js?v=20261212s"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Точка Кипения</title>
+    <meta name="description" content="Контакты ресторана «Точка Кипения»: адрес, телефон, часы работы, бронирование.">
+    <link rel="stylesheet" href="css/base.css?v=20261212s">
+    <link rel="stylesheet" href="css/layout.css?v=20261212s">
+    <link rel="stylesheet" href="css/components.css?v=20261212s">
+    <link rel="stylesheet" href="css/sections.css?v=20261212s">
+    <link rel="stylesheet" href="css/responsive.css?v=20261212s">
+    <link rel="stylesheet" href="css/custom.css?v=20261212s">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+<header class="header scrolled" id="header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="Точка Кипения">
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+        </button>
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="promotions.html">Акции</a></li>
+                <li><a href="banquet.html">Банкет</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="contact.html" class="active">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="#" class="btn-outline cart-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge" style="display:none">0</span></a>
+            <a href="login.html" class="btn-outline">Войти</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>Контакты</h1>
+            <p>Свяжитесь с нами или забронируйте столик</p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+
+                <div class="contact-info fade-in">
+                    <h2>Наши <span>контакты</span></h2>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <div>
+                            <strong>Адрес</strong>
+                            <p>г. Москва, ул. Тверская, 15</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <div>
+                            <strong>Телефон</strong>
+                            <p><a href="tel:+799****4567">+7 (999) 123-45-67</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <div>
+                            <strong>Email</strong>
+                            <p><a href="mailto:info@beanscene.ru">info@beanscene.ru</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">🕐</span>
+                        <div>
+                            <strong>Часы работы</strong>
+                            <p>Пн–Вс: 10:00 – 23:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form fade-in">
+                    <h2>Забронировать <span>столик</span></h2>
+                    <form id="bookingForm" novalidate>
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="bName">Ваше имя *</label>
+                                <input type="text" id="bName" name="name" placeholder="Иван" required>
+                                <div class="field-error"></div>
+                            </div>
+                            <div class="field">
+                                <label for="bPhone">Телефон *</label>
+                                <input type="tel" id="bPhone" name="phone" placeholder="+7 (999) 123-45-67" required>
+                                <div class="field-error"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="bDate">Дата *</label>
+                                <input type="date" id="bDate" name="date" required>
+                                <div class="field-error"></div>
+                            </div>
+                            <div class="field">
+                                <label for="bTime">Время *</label>
+                                <input type="time" id="bTime" name="time" min="10:00" max="23:00" required>
+                                <div class="field-error"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="bGuests">Гостей *</label>
+                                <input type="number" id="bGuests" name="guests" min="1" max="20" value="2" required>
+                                <div class="field-error"></div>
+                            </div>
+                            <div class="field">
+                                <label for="bZone">Зона</label>
+                                <select id="bZone" name="zone">
+                                    <option value="dining">Основной зал</option>
+                                    <option value="terrace">Терраса</option>
+                                    <option value="vip">VIP-зона</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="bComment">Пожелания</label>
+                            <textarea id="bComment" name="comment" rows="3"
+                                placeholder="Столик у окна, детский стул…"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-block">Забронировать</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Как нас найти -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Как нас <span>найти</span></h2>
+            <p class="section-subtitle fade-in">Метро Тверская, 3 минуты пешком</p>
+            <div class="map-card">
+                <div class="map-info">
+                    <div class="map-row"><span>🚇</span><div><strong>Метро</strong><p>Тверская / Пушкинская — 3 минуты пешком</p></div></div>
+                    <div class="map-row"><span>🅿️</span><div><strong>Парковка</strong><p>Подземный паркинг ТЦ, 2 часа бесплатно</p></div></div>
+                    <div class="map-row"><span>🚌</span><div><strong>Транспорт</strong><p>Автобусы 12, 24, 101 — остановка «Тверская, 15»</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <p>© <span id="copyYear">2026</span> Точка Кипения — ресторан премиум-кухни</p>
+            <p>Производственная практика ПМ.09 · Гумиров Р. Р.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/app.js?v=20261212s"></script>
+<script src="js/cart.js?v=20261212s"></script>
+<script src="js/contact.js?v=20261212s"></script>
+</body>
+</html>

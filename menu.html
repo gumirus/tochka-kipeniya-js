@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню — Точка Кипения</title>
+    <meta name="description" content="Меню ресторана «Точка Кипения»: закуски, первые и основные блюда, десерты, напитки.">
+    <link rel="stylesheet" href="css/base.css?v=20261212s">
+    <link rel="stylesheet" href="css/layout.css?v=20261212s">
+    <link rel="stylesheet" href="css/components.css?v=20261212s">
+    <link rel="stylesheet" href="css/sections.css?v=20261212s">
+    <link rel="stylesheet" href="css/responsive.css?v=20261212s">
+    <link rel="stylesheet" href="css/custom.css?v=20261212s">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+<header class="header scrolled" id="header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="Точка Кипения">
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+        </button>
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html" class="active">Меню</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="promotions.html">Акции</a></li>
+                <li><a href="banquet.html">Банкет</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="#" class="btn-outline cart-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge" style="display:none">0</span></a>
+            <a href="login.html" class="btn-outline">Войти</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="menu-section" style="padding-top:140px">
+        <div class="container">
+            <h2 class="section-title">Наше <span>меню</span></h2>
+            <p class="section-subtitle">Блюда из свежих продуктов — выберите категорию или найдите по названию</p>
+
+            <div class="menu-filters">
+                <div class="filter-chips" id="categoryChips"></div>
+                <input type="search" id="searchInput" class="menu-search" placeholder="Поиск по меню…" aria-label="Поиск">
+            </div>
+
+            <p id="resultsCount" class="results-count"></p>
+            <div class="dishes-grid" id="menuGrid"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <p>© <span id="copyYear">2026</span> Точка Кипения — ресторан премиум-кухни</p>
+            <p>Производственная практика ПМ.09 · Гумиров Р. Р.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/app.js?v=20261212s"></script>
+<script src="js/cart.js?v=20261212s"></script>
+<script src="js/menu.js?v=20261212s"></script>
+
+<!-- Корзина -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel">
+    <div class="cart-panel-head">
+        <h3>🛒 Корзина</h3>
+        <button class="modal-close" type="button" id="closeCart" style="position:static">&times;</button>
+    </div>
+    <div class="cart-panel-body" id="cartBody"></div>
+    <div class="cart-panel-foot">
+        <div class="cart-total-row">
+            <span>Итого</span>
+            <strong id="cartTotal">0 ₽</strong>
+        </div>
+        <button class="btn btn-block" id="checkoutBtn">Оформить заказ</button>
+    </div>
+</aside>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Точка Кипения — Ресторан премиум-кухни</title>
+    <meta name="description" content="Точка Кипения — ресторан премиум-кухни. Изысканные блюда, авторские рецепты, уютная атмосфера.">
+    <link rel="stylesheet" href="css/base.css?v=20261212s">
+    <link rel="stylesheet" href="css/layout.css?v=20261212s">
+    <link rel="stylesheet" href="css/components.css?v=20261212s">
+    <link rel="stylesheet" href="css/sections.css?v=20261212s">
+    <link rel="stylesheet" href="css/responsive.css?v=20261212s">
+    <link rel="stylesheet" href="css/custom.css?v=20261212s">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="header scrolled" id="header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="Точка Кипения">
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+            <span class="burger-line"></span>
+        </button>
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="promotions.html">Акции</a></li>
+                <li><a href="banquet.html">Банкет</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="login.html" class="btn-outline">Войти</a>
+        </div>
+    </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-subtitle">Добро пожаловать</p>
+        <h1>Изысканная <span>кухня</span><br>в каждой детали</h1>
+        <p>Откройте для себя мир гастрономических шедевров от лучших шеф-поваров. Свежие продукты, авторские рецепты, неповторимая атмосфера.</p>
+        <div class="hero-buttons">
+            <a href="menu.html" class="btn">Посмотреть меню</a>
+            <a href="#booking" class="btn btn-outline">Забронировать</a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image fade-in">
+                <img src="images/about.jpg" alt="О ресторане">
+            </div>
+            <div class="about-text fade-in">
+                <h2>О <span>ресторане</span></h2>
+                <p>Точка Кипения — это не просто ресторан. Это место, где встречаются традиции и современность, где каждое блюдо — произведение искусства.</p>
+                <p>Мы используем только свежие продукты от местных фермеров, а наши шеф-повара постоянно экспериментируют, чтобы удивлять вас новыми вкусами.</p>
+                <div class="about-features">
+                    <div class="about-feature"><span class="feature-icon">🥩</span><span>Свежие продукты</span></div>
+                    <div class="about-feature"><span class="feature-icon">👨‍🍳</span><span>Шеф-повара из Европы</span></div>
+                    <div class="about-feature"><span class="feature-icon">🍷</span><span>Винная карта</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== SPECIALS ========== -->
+<section class="menu-section" id="specials">
+    <div class="container">
+        <h2 class="section-title fade-in">Фирменные <span>блюда</span></h2>
+        <p class="section-subtitle fade-in">Рекомендация нашего шеф-повара</p>
+        <div class="specials-grid" id="specialsGrid"></div>
+    </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section class="stats" id="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item fade-in"><div class="stat-number" data-target="15">0</div><div class="stat-label">Лет опыта</div></div>
+            <div class="stat-item fade-in"><div class="stat-number" data-target="250">0</div><div class="stat-label">Блюд в меню</div></div>
+            <div class="stat-item fade-in"><div class="stat-number" data-target="50">0</div><div class="stat-label">Шеф-поваров</div></div>
+            <div class="stat-item fade-in"><div class="stat-number" data-target="98">0</div><div class="stat-label">% Довольных гостей</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== MENU PREVIEW ========== -->
+<section class="menu-section" id="menu">
+    <div class="container">
+        <h2 class="section-title fade-in">Популярные <span>блюда</span></h2>
+        <p class="section-subtitle fade-in">Попробуйте наши фирменные блюда, которые завоевали сердца гостей</p>
+        <div class="dishes-grid" id="popularDishes"></div>
+        <div style="text-align:center;margin-top:50px">
+            <a href="menu.html" class="btn btn-outline">Полное меню</a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== TEAM ========== -->
+<section class="team-section" id="team">
+    <div class="container">
+        <h2 class="section-title fade-in">Наша <span>команда</span></h2>
+        <p class="section-subtitle fade-in">Профессионалы, которые создают для вас кулинарные шедевры</p>
+        <div class="team-grid" id="teamGrid"></div>
+    </div>
+</section>
+
+<!-- ========== BOOKING ========== -->
+<section class="booking-section" id="booking">
+    <div class="container">
+        <h2 class="section-title fade-in">Забронировать <span>столик</span></h2>
+        <p class="section-subtitle fade-in">Выберите дату и время — мы подтвердим бронь</p>
+        <form class="booking-form" id="bookingForm" novalidate>
+            <div class="form-row">
+                <div class="field">
+                    <label for="guestName">Ваше имя *</label>
+                    <input type="text" id="guestName" name="name" placeholder="Иван Иванов" required>
+                    <div class="field-error"></div>
+                </div>
+                <div class="field">
+                    <label for="guestPhone">Телефон *</label>
+                    <input type="tel" id="guestPhone" name="phone" placeholder="+7 (999) 123-45-67" required>
+                    <div class="field-error"></div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label for="bookingDate">Дата *</label>
+                    <input type="date" id="bookingDate" name="date" required>
+                    <div class="field-error"></div>
+                </div>
+                <div class="field">
+                    <label for="bookingTime">Время *</label>
+                    <input type="time" id="bookingTime" name="time" min="10:00" max="23:00" required>
+                    <div class="field-error"></div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label for="guestCount">Гостей *</label>
+                    <input type="number" id="guestCount" name="guests" min="1" max="20" value="2" required>
+                    <div class="field-error"></div>
+                </div>
+                <div class="field">
+                    <label for="zoneSelect">Зона</label>
+                    <select id="zoneSelect" name="zone">
+                        <option value="dining">Основной зал</option>
+                        <option value="terrace">Терраса</option>
+                        <option value="vip">VIP-зона</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-block">Забронировать</button>
+        </form>
+        <div id="bookingsList" style="max-width:760px;margin:30px auto 0"></div>
+    </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <h2 class="section-title fade-in">Наши <span>контакты</span></h2>
+        <div class="contact-grid">
+            <div class="contact-item"><div class="contact-icon">📍</div><div><strong>Адрес</strong><p>г. Медногорск, ул. Центральная, 15</p></div></div>
+            <div class="contact-item"><div class="contact-icon">📞</div><div><strong>Телефон</strong><p>+7 (999) 123-45-67</p></div></div>
+            <div class="contact-item"><div class="contact-icon">🕐</div><div><strong>Часы работы</strong><p>Ежедневно 10:00 — 23:00</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+
+<!-- Модалка члена команды (главная) -->
+<div class="modal-overlay" id="memberModal">
+    <div class="modal-box member-modal-box">
+        <button class="modal-close" type="button" id="closeMemberModal">&times;</button>
+        <div class="member-modal-grid">
+            <div class="member-modal-photo">
+                <img id="mmPhoto" src="" alt="">
+            </div>
+            <div class="member-modal-info">
+                <span class="chef-label" id="mmLabel">Наша команда</span>
+                <h2 id="mmName"></h2>
+                <p class="member-role" id="mmRole"></p>
+                <div class="member-bio" id="mmBio"></div>
+                <div class="member-facts" id="mmFacts"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <p>© <span id="copyYear">2026</span> Точка Кипения — ресторан премиум-кухни</p>
+            <p>Производственная практика ПМ.09 · Гумиров Р. Р.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/app.js?v=20261212s"></script>
+<script src="js/main.js?v=20261212s"></script>
+</body>
+</html>

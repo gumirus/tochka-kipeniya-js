@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Восстановление пароля — Точка Кипения</title>
+    <link rel="stylesheet" href="css/base.css?v=20261212s">
+    <link rel="stylesheet" href="css/layout.css?v=20261212s">
+    <link rel="stylesheet" href="css/components.css?v=20261212s">
+    <link rel="stylesheet" href="css/sections.css?v=20261212s">
+    <link rel="stylesheet" href="css/responsive.css?v=20261212s">
+    <link rel="stylesheet" href="css/custom.css?v=20261212s">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body class="auth-page">
+
+<header class="header scrolled" id="header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="Точка Кипения">
+        </a>
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="promotions.html">Акции</a></li>
+                <li><a href="banquet.html">Банкет</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="login.html" class="btn-outline">Войти</a>
+        </div>
+    </div>
+</header>
+
+<main class="auth-main">
+    <div class="auth-card">
+        <h1>Восстановление пароля</h1>
+        <p class="auth-sub">Укажите email, на который зарегистрирован аккаунт</p>
+
+        <form id="forgotForm" novalidate>
+            <div class="field">
+                <label for="fEmail">Email</label>
+                <input type="email" id="fEmail" placeholder="you@example.com" required autocomplete="email">
+                <div class="field-error"></div>
+            </div>
+
+            <button type="submit" class="btn btn-block">Отправить ссылку</button>
+        </form>
+
+        <div class="auth-links">
+            <a href="login.html">Вернуться к входу</a>
+        </div>
+
+        <div class="auth-note">
+            Это учебный проект: письмо не отправляется, но пароль можно
+            восстановить прямо здесь.
+        </div>
+    </div>
+</main>
+
+<script src="js/app.js?v=20261212s"></script>
+<script src="js/forgot.js?v=20261212s"></script>
+</body>
+</html>

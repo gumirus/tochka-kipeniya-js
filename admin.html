@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления — Точка Кипения</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo-icon.svg">
+    <link rel="stylesheet" href="css/base.css?v=20261212s">
+    <link rel="stylesheet" href="css/admin.css?v=20261212s">
+</head>
+<body class="admin-body">
+
+<!-- Экран «нет доступа» -->
+<div class="admin-denied" id="deniedView" style="display:none">
+    <div class="denied-card">
+        <div class="denied-icon">🔒</div>
+        <h1>Доступ закрыт</h1>
+        <p>Эта страница только для администратора ресторана.</p>
+        <a href="login.html" class="admin-btn admin-btn-primary">Войти как администратор</a>
+        <a href="index.html" class="admin-btn">На главную</a>
+    </div>
+</div>
+
+<div class="admin-app" id="adminApp" style="display:none">
+
+    <!-- Сайдбар -->
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="admin-brand">
+            <img src="images/logo-icon.svg" alt="" width="32">
+            <div>
+                <strong>Точка Кипения</strong>
+                <span>панель управления</span>
+            </div>
+        </div>
+
+        <nav class="admin-nav" id="adminNav">
+            <button class="admin-nav-item active" data-section="dashboard">
+                <span class="ani-icon">📊</span><span>Дашборд</span>
+            </button>
+            <button class="admin-nav-item" data-section="menu">
+                <span class="ani-icon">🍽</span><span>Меню</span>
+            </button>
+            <button class="admin-nav-item" data-section="orders">
+                <span class="ani-icon">🧾</span><span>Заказы</span>
+                <span class="ani-badge" id="badgeOrders" hidden>0</span>
+            </button>
+            <button class="admin-nav-item" data-section="bookings">
+                <span class="ani-icon">📅</span><span>Бронирования</span>
+                <span class="ani-badge" id="badgeBookings" hidden>0</span>
+            </button>
+            <button class="admin-nav-item" data-section="staff">
+                <span class="ani-icon">👥</span><span>Сотрудники</span>
+            </button>
+            <button class="admin-nav-item" data-section="clients">
+                <span class="ani-icon">🧑</span><span>Клиенты</span>
+            </button>
+            <button class="admin-nav-item" data-section="promos">
+                <span class="ani-icon">🎁</span><span>Акции</span>
+            </button>
+            <button class="admin-nav-item" data-section="reviews">
+                <span class="ani-icon">💬</span><span>Отзывы</span>
+            </button>
+            <button class="admin-nav-item" data-section="profile">
+                <span class="ani-icon">⚙️</span><span>Профиль</span>
+            </button>
+        </nav>
+
+        <div class="admin-sidebar-foot">
+            <div class="admin-user">
+                <div class="admin-avatar" id="adminAvatar">?</div>
+                <div class="admin-user-info">
+                    <strong id="adminName">—</strong>
+                    <span>администратор</span>
+                </div>
+            </div>
+            <a href="index.html" class="admin-logout">← На сайт</a>
+            <button class="admin-logout" id="adminLogout" style="border:none;background:none;cursor:pointer;width:100%;text-align:left">Выйти</button>
+        </div>
+    </aside>
+
+    <!-- Контент -->
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <button class="admin-burger" id="adminBurger" aria-label="Меню">☰</button>
+            <h1 id="pageTitle">Дашборд</h1>
+            <div class="admin-topbar-right">
+                <span class="admin-clock" id="adminClock"></span>
+            </div>
+        </header>
+
+        <div class="admin-content" id="adminContent"></div>
+    </main>
+</div>
+
+<!-- Модалка -->
+<div class="admin-modal-overlay" id="adminModal">
+    <div class="admin-modal">
+        <button class="admin-modal-x" type="button" id="adminModalClose">×</button>
+        <h2 id="adminModalTitle"></h2>
+        <div id="adminModalBody"></div>
+    </div>
+</div>
+
+<script src="js/app.js?v=20261212s"></script>
+<script src="js/admin.js?v=20261212s"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — Точка Кипения</title>
+    <link rel="stylesheet" href="css/base.css?v=20261212s">
+    <link rel="stylesheet" href="css/layout.css?v=20261212s">
+    <link rel="stylesheet" href="css/components.css?v=20261212s">
+    <link rel="stylesheet" href="css/sections.css?v=20261212s">
+    <link rel="stylesheet" href="css/responsive.css?v=20261212s">
+    <link rel="stylesheet" href="css/custom.css?v=20261212s">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+<header class="header scrolled" id="header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="Точка Кипения">
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+        </button>
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="promotions.html">Акции</a></li>
+                <li><a href="banquet.html">Банкет</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="#" id="logoutBtn" class="btn-outline">Выйти</a>
+        </div>
+    </div>
+</header>
+
+<main class="profile-page">
+
+    <!-- Если не авторизован -->
+    <div class="profile-guest" id="guestView" style="display:none">
+        <div class="guest-card">
+            <div class="guest-icon">🔒</div>
+            <h2>Требуется вход</h2>
+            <p>Чтобы открыть личный кабинет, войдите или зарегистрируйтесь.</p>
+            <a href="login.html" class="btn">Войти</a>
+        </div>
+    </div>
+
+    <!-- Личный кабинет -->
+    <div class="container profile-wrap" id="profileView" style="display:none">
+
+        <div class="profile-head">
+            <div class="profile-avatar" id="avatar">?</div>
+            <div>
+                <h1 class="profile-name" id="userName">Гость</h1>
+                <p class="profile-email" id="userEmail"></p>
+                <p class="profile-since" id="userSince"></p>
+                <p class="profile-bio" id="userBio"></p>
+            </div>
+        </div>
+
+        <div class="profile-tabs">
+            <button class="profile-tab active" data-tab="bookings">📅 Мои бронирования</button>
+            <button class="profile-tab" data-tab="orders">🛒 Мои заказы</button>
+            <button class="profile-tab" data-tab="reviews">💬 Мои отзывы</button>
+            <button class="profile-tab" data-tab="settings">✏️ Мой профиль</button>
+        </div>
+
+        <!-- Бронирования -->
+        <section class="profile-panel active" id="panel-bookings">
+            <div class="panel-head">
+                <h3>Мои бронирования</h3>
+                <button type="button" class="btn-add" id="newBookingBtn">+ Новое бронирование</button>
+            </div>
+            <div id="bookingsList"></div>
+        </section>
+
+        <!-- Заказы -->
+        <section class="profile-panel" id="panel-orders">
+            <div class="panel-head">
+                <h3>Мои заказы</h3>
+                <a href="menu.html" class="btn-add">+ Заказать блюда</a>
+            </div>
+            <div id="ordersList"></div>
+        </section>
+
+        <!-- Отзывы -->
+        <section class="profile-panel" id="panel-reviews">
+            <div id="reviewsList"></div>
+        </section>
+
+        <!-- Настройки -->
+        <section class="profile-panel" id="panel-settings">
+            <form class="settings-form" id="settingsForm">
+                <h3 class="settings-title">Мой профиль</h3>
+
+                <div class="edit-photo-block">
+                    <div class="edit-avatar" id="editAvatar">?</div>
+                    <div class="edit-photo-text">
+                        <label class="btn-upload" for="avatarInput">
+                            📷 Загрузить фото
+                            <input type="file" id="avatarInput" accept="image/*" hidden>
+                        </label>
+                        <p class="hint">JPG или PNG, до 3 МБ. Фото обрежется в квадрат.</p>
+                        <button type="button" class="btn-remove-photo" id="removePhoto" style="display:none">
+                            Удалить фото
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="setName">Имя *</label>
+                    <input type="text" id="setName" placeholder="Ваше имя" required>
+                </div>
+
+                <div class="field">
+                    <label for="setEmail">Email</label>
+                    <input type="email" id="setEmail" disabled>
+                    <div class="hint">Email изменить нельзя — это логин</div>
+                </div>
+
+                <div class="field">
+                    <label for="setPhone">Телефон</label>
+                    <input type="tel" id="setPhone" placeholder="+7 (999) 123-45-67">
+                </div>
+
+                <div class="field">
+                    <label for="setBio">О себе</label>
+                    <textarea id="setBio" rows="5"
+                        placeholder="Например: люблю стейки с кровью и тирамису. Хожу по пятницам."></textarea>
+                    <div class="hint">До 500 символов</div>
+                </div>
+
+                <button type="submit" class="btn">Сохранить изменения</button>
+            </form>
+
+            <div class="danger-zone">
+                <h3>🗑 Удаление аккаунта</h3>
+                <p>Аккаунт, бронирования и отзывы будут удалены безвозвратно.</p>
+                <button type="button" class="btn-danger" id="deleteAccount">Удалить аккаунт</button>
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<!-- Модалка нового бронирования -->
+<div class="modal-overlay" id="bookingModal">
+    <div class="modal-box">
+        <button class="modal-close" type="button" id="closeBookingModal">&times;</button>
+        <h2 class="modal-title">Новое бронирование</h2>
+        <form id="modalBookingForm" novalidate>
+            <div class="form-row">
+                <div class="field">
+                    <label for="mDate">Дата *</label>
+                    <input type="date" id="mDate" required>
+                    <div class="field-error"></div>
+                </div>
+                <div class="field">
+                    <label for="mTime">Время *</label>
+                    <input type="time" id="mTime" min="10:00" max="23:00" required>
+                    <div class="field-error"></div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label for="mGuests">Гостей *</label>
+                    <input type="number" id="mGuests" min="1" max="20" value="2" required>
+                    <div class="field-error"></div>
+                </div>
+                <div class="field">
+                    <label for="mZone">Зона</label>
+                    <select id="mZone">
+                        <option value="dining">Основной зал</option>
+                        <option value="terrace">Терраса</option>
+                        <option value="vip">VIP-зона</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label for="mComment">Пожелания</label>
+                <textarea id="mComment" rows="2" placeholder="Столик у окна, детский стул…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-block">Забронировать</button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <p>© <span id="copyYear">2026</span> Точка Кипения — ресторан премиум-кухни</p>
+            <p>Производственная практика ПМ.09 · Гумиров Р. Р.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/app.js?v=20261212s"></script>
+<script src="js/profile.js?v=20261212s"></script>
+</body>
+</html>

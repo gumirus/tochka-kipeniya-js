@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы — Точка Кипения</title>
+    <meta name="description" content="Отзывы гостей ресторана «Точка Кипения». Оставьте свой отзыв.">
+    <link rel="stylesheet" href="css/base.css?v=20261212s">
+    <link rel="stylesheet" href="css/layout.css?v=20261212s">
+    <link rel="stylesheet" href="css/components.css?v=20261212s">
+    <link rel="stylesheet" href="css/sections.css?v=20261212s">
+    <link rel="stylesheet" href="css/responsive.css?v=20261212s">
+    <link rel="stylesheet" href="css/custom.css?v=20261212s">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+<header class="header scrolled" id="header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="Точка Кипения">
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+        </button>
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="promotions.html">Акции</a></li>
+                <li><a href="banquet.html">Банкет</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="reviews.html" class="active">Отзывы</a></li>
+                <li><a href="contact.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="login.html" class="btn-outline">Войти</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="reviews-section" style="padding-top:140px">
+        <div class="container">
+            <h2 class="section-title">Отзывы <span>гостей</span></h2>
+            <p class="section-subtitle">Что говорят о нашей кухне и атмосфере</p>
+
+            <div class="reviews-stats">
+                <div class="review-stat">
+                    <span class="stat-num" id="totalReviews">0</span>
+                    <span class="stat-label">отзывов</span>
+                </div>
+                <div class="review-stat">
+                    <span class="stat-num" id="avgRating">—</span>
+                    <span class="stat-label">средняя оценка</span>
+                </div>
+                <select id="ratingFilter" class="chip" style="margin-left:auto">
+                    <option value="all">Все оценки</option>
+                    <option value="5">5 звёзд</option>
+                    <option value="4">4 звезды</option>
+                    <option value="3">3 звезды</option>
+                    <option value="2">2 звезды</option>
+                    <option value="1">1 звезда</option>
+                </select>
+            </div>
+
+            <div class="reviews-layout">
+                <div id="reviewsList"></div>
+
+                <aside class="review-form-box">
+                    <h3>Оставить отзыв</h3>
+                    <form id="reviewForm" novalidate>
+                        <div class="field">
+                            <label for="reviewAuthor">Ваше имя *</label>
+                            <input type="text" id="reviewAuthor" placeholder="Как к вам обращаться?" required>
+                            <div class="field-hint"></div>
+                            <div class="field-error">Укажите имя (минимум 2 символа)</div>
+                        </div>
+
+                        <div class="field">
+                            <label for="reviewDish">Блюдо</label>
+                            <select id="reviewDish"><option value="">— без привязки —</option></select>
+                        </div>
+
+                        <div class="field">
+                            <label>Оценка *</label>
+                            <div class="rating-input" id="ratingInput">
+                                <span data-value="1">★</span><span data-value="2">★</span>
+                                <span data-value="3">★</span><span data-value="4">★</span>
+                                <span data-value="5">★</span>
+                            </div>
+                            <div class="field-error" id="ratingError">Поставьте оценку</div>
+                        </div>
+
+                        <div class="field">
+                            <label for="reviewText">Отзыв *</label>
+                            <textarea id="reviewText" placeholder="Что понравилось?" required></textarea>
+                            <div class="field-error">Не короче 10 символов</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-block">Отправить отзыв</button>
+                    </form>
+                </aside>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <p>© <span id="copyYear">2026</span> Точка Кипения — ресторан премиум-кухни</p>
+            <p>Производственная практика ПМ.09 · Гумиров Р. Р.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/app.js?v=20261212s"></script>
+<script src="js/reviews.js?v=20261212s"></script>
+</body>
+</html>

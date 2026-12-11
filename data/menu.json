@@ -1,0 +1,380 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "name": "Все блюда"
+    },
+    {
+      "id": "salads",
+      "name": "Салаты"
+    },
+    {
+      "id": "soups",
+      "name": "Супы"
+    },
+    {
+      "id": "main",
+      "name": "Горячие блюда"
+    },
+    {
+      "id": "desserts",
+      "name": "Десерты"
+    },
+    {
+      "id": "drinks",
+      "name": "Напитки"
+    },
+    {
+      "id": "sushi",
+      "name": "Холодные блюда"
+    }
+  ],
+  "dishes": [
+    {
+      "id": 1,
+      "name": "Цезарь с курицей",
+      "category": "salads",
+      "price": 590,
+      "weight": "250 г",
+      "description": "Романо, куриное филе, пармезан, гренки, соус цезарь",
+      "image": "images/dishes/1-caesar.jpg",
+      "featured": false,
+      "categories": [
+        "salads",
+        "sushi"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Греческий салат",
+      "category": "salads",
+      "price": 490,
+      "weight": "220 г",
+      "description": "Томаты, огурцы, фета, оливки, красный лук, орегано",
+      "image": "images/dishes/2-greek.jpg",
+      "featured": false,
+      "categories": [
+        "salads",
+        "sushi"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Холодец домашний",
+      "category": "sushi",
+      "price": 450,
+      "weight": "200 г",
+      "description": "Говядина, говяжий бульон, хрен, горчица",
+      "image": "images/dishes/21-kholodets.jpg",
+      "featured": false
+    },
+    {
+      "id": 4,
+      "name": "Том Ям с креветками",
+      "category": "soups",
+      "price": 690,
+      "weight": "350 г",
+      "description": "Кокосовое молоко, креветки, грибы, лемонграсс, острый перец",
+      "image": "images/dishes/3-tom-yam.jpg",
+      "featured": true,
+      "categories": [
+        "soups",
+        "main"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Борщ с говядиной",
+      "category": "soups",
+      "price": 450,
+      "weight": "350 г",
+      "description": "Классический борщ, сметана, зелень, пампушка с чесноком",
+      "image": "images/dishes/4-borscht.jpg",
+      "featured": true,
+      "categories": [
+        "soups",
+        "main"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Рамен с курицей",
+      "category": "soups",
+      "price": 620,
+      "weight": "400 г",
+      "description": "Куриный бульон, лапша, яйцо пашот, нори, зелёный лук",
+      "image": "images/dishes/13-ramen.jpg",
+      "featured": false,
+      "categories": [
+        "soups",
+        "main"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Окрошка на квасе",
+      "category": "soups",
+      "price": 390,
+      "weight": "350 г",
+      "description": "Квас, картофель, огурец, редис, яйцо, зелень",
+      "image": "images/dishes/22-okroshka.jpg",
+      "featured": false,
+      "categories": [
+        "soups",
+        "sushi"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Стейк рибай",
+      "category": "main",
+      "price": 1890,
+      "weight": "300 г",
+      "description": "Мраморная говядина, розмарин, чесночное масло, картофель",
+      "image": "images/dishes/5-steak.jpg",
+      "featured": true
+    },
+    {
+      "id": 9,
+      "name": "Паста карбонара",
+      "category": "main",
+      "price": 690,
+      "weight": "320 г",
+      "description": "Спагетти, бекон, желток, пармезан, чёрный перец",
+      "image": "images/dishes/6-carbonara.jpg",
+      "featured": false
+    },
+    {
+      "id": 10,
+      "name": "Рыба на гриле",
+      "category": "main",
+      "price": 1290,
+      "weight": "250 г",
+      "description": "Филе лосося, лимон, спаржа, соус голландез",
+      "image": "images/dishes/15-fish.jpg",
+      "featured": true
+    },
+    {
+      "id": 11,
+      "name": "Курица терияки",
+      "category": "main",
+      "price": 590,
+      "weight": "280 г",
+      "description": "Куриное филе, соус терияки, рис, кунжут",
+      "image": "images/dishes/16-chicken.jpg",
+      "featured": false
+    },
+    {
+      "id": 12,
+      "name": "Суши-сет",
+      "category": "sushi",
+      "price": 1190,
+      "weight": "8 шт",
+      "description": "Филадельфия, Калифорния, ролл с лососем",
+      "image": "images/dishes/17-sushi.jpg",
+      "featured": false
+    },
+    {
+      "id": 13,
+      "name": "Бургер с говядиной",
+      "category": "main",
+      "price": 650,
+      "weight": "350 г",
+      "description": "Котлета из мраморной говядины, чеддер, томаты, соус",
+      "image": "images/dishes/18-burger.jpg",
+      "featured": false
+    },
+    {
+      "id": 14,
+      "name": "Пицца Маргарита",
+      "category": "main",
+      "price": 590,
+      "weight": "400 г",
+      "description": "Томатный соус, моцарелла, базилик, оливковое масло",
+      "image": "images/dishes/12-pizza.jpg",
+      "featured": false
+    },
+    {
+      "id": 15,
+      "name": "Боул с киноа",
+      "category": "salads",
+      "price": 520,
+      "weight": "300 г",
+      "description": "Киноа, авокадо, черри, шпинат, заправка",
+      "image": "images/dishes/11-bowl.jpg",
+      "featured": false,
+      "categories": [
+        "salads",
+        "sushi"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Овощной салат",
+      "category": "salads",
+      "price": 380,
+      "weight": "200 г",
+      "description": "Сезонные овощи, зелень, оливковое масло",
+      "image": "images/dishes/14-salad.jpg",
+      "featured": false,
+      "categories": [
+        "salads",
+        "sushi"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Тирамису",
+      "category": "desserts",
+      "price": 390,
+      "weight": "150 г",
+      "description": "Савоярди, маскарпоне, эспрессо, какао",
+      "image": "images/dishes/7-tiramisu.jpg",
+      "featured": true
+    },
+    {
+      "id": 18,
+      "name": "Чизкейк Нью-Йорк",
+      "category": "desserts",
+      "price": 420,
+      "weight": "160 г",
+      "description": "Сливочный сыр, песочная основа, ягодный соус",
+      "image": "images/dishes/8-cheesecake.jpg",
+      "featured": false
+    },
+    {
+      "id": 19,
+      "name": "Мороженое",
+      "category": "desserts",
+      "price": 290,
+      "weight": "120 г",
+      "description": "Три шарика на выбор, топпинг",
+      "image": "images/dishes/20-icecream.jpg",
+      "featured": false
+    },
+    {
+      "id": 20,
+      "name": "Домашний лимонад",
+      "category": "drinks",
+      "price": 290,
+      "weight": "400 мл",
+      "description": "Лимон, мята, имбирь, газированная вода",
+      "image": "images/dishes/9-lemonade.jpg",
+      "featured": false
+    },
+    {
+      "id": 21,
+      "name": "Кофе",
+      "category": "drinks",
+      "price": 250,
+      "weight": "200 мл",
+      "description": "Эспрессо, американо, капучино на выбор",
+      "image": "images/dishes/10-coffee.jpg",
+      "featured": false
+    },
+    {
+      "id": 22,
+      "name": "Смузи",
+      "category": "drinks",
+      "price": 320,
+      "weight": "350 мл",
+      "description": "Фрукты, ягоды, йогурт",
+      "image": "images/dishes/19-smoothie.jpg",
+      "featured": false
+    },
+    {
+      "id": 101,
+      "name": "Кьянти Классико",
+      "category": "drinks",
+      "categories": [
+        "drinks"
+      ],
+      "price": 3200,
+      "weight": "0.75 л",
+      "image": "images/dishes/wine-3.jpg",
+      "description": "Красное сухое, Тоскана. Нотки вишни, кожи и специй",
+      "ingredients": "Санджовезе 100%, 13.5%",
+      "alcohol": true,
+      "ageLimit": 21
+    },
+    {
+      "id": 102,
+      "name": "Монтепульчано д'Абруццо",
+      "category": "drinks",
+      "categories": [
+        "drinks"
+      ],
+      "price": 2600,
+      "weight": "0.75 л",
+      "image": "images/dishes/wine-1.jpg",
+      "description": "Красное сухое, Абруццо. Плотное, с мягкими танинами",
+      "ingredients": "Монтепульчано 100%, 13%",
+      "alcohol": true,
+      "ageLimit": 21
+    },
+    {
+      "id": 103,
+      "name": "Пино Гриджио",
+      "category": "drinks",
+      "categories": [
+        "drinks"
+      ],
+      "price": 2400,
+      "weight": "0.75 л",
+      "image": "images/dishes/wine-2.jpg",
+      "description": "Белое сухое, Венето. Свежее, с цитрусовыми нотами",
+      "ingredients": "Пино Гриджио 100%, 12.5%",
+      "alcohol": true,
+      "ageLimit": 21
+    },
+    {
+      "id": 104,
+      "name": "Просекко Брют",
+      "category": "drinks",
+      "categories": [
+        "drinks"
+      ],
+      "price": 2900,
+      "weight": "0.75 л",
+      "image": "images/dishes/wine-4.jpg",
+      "description": "Игристое, Венето. Сухое, с тонкой игрой пузырьков",
+      "ingredients": "Глера 100%, 11.5%",
+      "alcohol": true,
+      "ageLimit": 21
+    }
+  ],
+  "team": [
+    {
+      "name": "Антонио Бьянки",
+      "role": "Шеф-повар",
+      "experience": "15 лет опыта в ресторанах Мишлен",
+      "photo": "images/team/1-chef.jpg",
+      "id": "staff-1",
+      "bio": "Антонио родился в Милане и начал карьеру на кухне семейной траттории. Учился в кулинарной школе «Gambero Rosso», работал в ресторанах с двумя звёздами Мишлен в Милане и Париже.\n\nВ «Точку Кипения» пришёл в 2018 году и с тех пор отвечает за всё меню ресторана — от сезонных новинок до классической карты. Автор фирменных блюд: тальятелле с белыми грибами и трюфельный ризотто."
+    },
+    {
+      "name": "Анастасия Костюренко",
+      "role": "Су-шеф",
+      "experience": "Специалист по итальянской кухне",
+      "photo": "images/team/2-sous-chef.jpg",
+      "id": "staff-2",
+      "bio": "Анастасия окончила кулинарный колледж в Москве и стажировалась в Болонье, где изучала традиционную пасту и соусы северной Италии.\n\nВ «Точке Кипения» отвечает за горячий цех и работу смены в отсутствие шефа. Ведёт авторские мастер-классы по приготовлению пасты и пиццы."
+    },
+    {
+      "name": "Дмитрий Волков",
+      "role": "Кондитер",
+      "experience": "Автор уникальных десертов",
+      "photo": "images/team/3-pastry.jpg",
+      "id": "staff-3",
+      "bio": "Дмитрий учился кондитерскому делу в Париже и Лионе, работал в кондитерских с мировыми именами.\n\nВ «Точке Кипения» создаёт десерты, которых нет ни у кого: сочетает классические французские техники с русскими вкусами. Автор фирменного медовика с солёной карамелью."
+    },
+    {
+      "name": "Елена Преображенская",
+      "role": "Сомелье",
+      "experience": "Эксперт по винным сочетаниям",
+      "photo": "images/team/4-sommelier.jpg",
+      "id": "staff-4",
+      "bio": "Елена — дипломированный сомелье, выпускница школы вина в Бордо. Прошла стажировки в хозяйствах Тосканы и Пьемонта.\n\nВ «Точке Кипения» отвечает за винную карту: подбирает вино к каждому блюду и ведёт дегустации для гостей."
+    }
+  ]
+}

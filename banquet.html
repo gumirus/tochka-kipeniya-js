@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рассчитать банкет — Точка Кипения</title>
+    <meta name="description" content="Рассчитайте стоимость банкета, фуршета или кофе-брейка в ресторане «Точка Кипения».">
+    <link rel="stylesheet" href="css/base.css?v=20261212s">
+    <link rel="stylesheet" href="css/layout.css?v=20261212s">
+    <link rel="stylesheet" href="css/components.css?v=20261212s">
+    <link rel="stylesheet" href="css/sections.css?v=20261212s">
+    <link rel="stylesheet" href="css/responsive.css?v=20261212s">
+    <link rel="stylesheet" href="css/custom.css?v=20261212s">
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.svg" alt="Точка Кипения">
+            </a>
+            <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+            <nav class="nav" id="mainNav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="menu.html">Меню</a></li>
+                    <li><a href="news.html">Новости</a></li>
+                    <li><a href="promotions.html">Акции</a></li>
+                    <li><a href="banquet.html" class="active">Банкет</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="reviews.html">Отзывы</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="login.html" class="btn-outline">Войти</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="banquet-section">
+            <div class="container">
+                <h1 class="banquet-title">Рассчитать банкет</h1>
+                <p class="banquet-sub">Выберите параметры — стоимость посчитается сразу.
+                    Если понравится, оставьте заявку, и мы свяжемся.</p>
+
+                <div class="banquet-wrap">
+
+                    <!-- ФОРМА -->
+                    <div class="banquet-form">
+                        <div class="banquet-field">
+                            <label for="bnOccasion">Повод</label>
+                            <select id="bnOccasion">
+                                <option value="birthday-adult">День рождения взрослый</option>
+                                <option value="birthday-kids">День рождения детский</option>
+                                <option value="anniversary">Юбилей</option>
+                                <option value="wedding">Свадьба</option>
+                                <option value="corporate">Корпоратив</option>
+                                <option value="memorial">Поминки</option>
+                            </select>
+                            <div class="banquet-hint" id="bnOccasionHint">Длительность: 2–3 часа</div>
+                        </div>
+
+                        <div class="banquet-field">
+                            <label for="bnGuests">Количество гостей</label>
+                            <input type="number" id="bnGuests" min="5" max="100" value="7">
+                            <div class="banquet-hint">От 5 до 100 человек</div>
+                        </div>
+
+                        <div class="banquet-field">
+                            <label>Формат</label>
+                            <div class="banquet-options" id="bnFormat">
+                                <label class="bn-opt">
+                                    <input type="radio" name="bnFormat" value="banquet" checked>
+                                    <span class="bn-opt-title">Банкет</span>
+                                    <span class="bn-opt-price">2 500 ₽/чел</span>
+                                    <span class="bn-opt-more">что входит ▾</span>
+                                </label>
+                                <label class="bn-opt">
+                                    <input type="radio" name="bnFormat" value="buffet">
+                                    <span class="bn-opt-title">Фуршет</span>
+                                    <span class="bn-opt-price">1 800 ₽/чел</span>
+                                    <span class="bn-opt-more">что входит ▾</span>
+                                </label>
+                                <label class="bn-opt">
+                                    <input type="radio" name="bnFormat" value="coffee">
+                                    <span class="bn-opt-title">Кофе-брейк</span>
+                                    <span class="bn-opt-price">900 ₽/чел</span>
+                                    <span class="bn-opt-more">что входит ▾</span>
+                                </label>
+                            </div>
+
+                            <div class="bn-composition" id="bnComposition"></div>
+                        </div>
+
+                        <div class="banquet-field">
+                            <label for="bnHall">Зал</label>
+                            <select id="bnHall">
+                                <option value="main">Основной</option>
+                                <option value="terrace">Терраса (+10%)</option>
+                                <option value="vip">VIP (+25%)</option>
+                            </select>
+                        </div>
+
+                        <div class="banquet-field">
+                            <label>Дополнительные услуги</label>
+                            <div class="banquet-extras" id="bnExtras">
+                                <label class="bn-extra">
+                                    <input type="checkbox" value="host" data-price="15000">
+                                    <span>Ведущий</span>
+                                    <em>15 000 ₽</em>
+                                </label>
+                                <label class="bn-extra">
+                                    <input type="checkbox" value="decor" data-price="12000">
+                                    <span>Декор зала</span>
+                                    <em>12 000 ₽</em>
+                                </label>
+                                <label class="bn-extra">
+                                    <input type="checkbox" value="music" data-price="18000">
+                                    <span>Живая музыка</span>
+                                    <em>18 000 ₽</em>
+                                </label>
+                                <label class="bn-extra">
+                                    <input type="checkbox" value="photo" data-price="10000">
+                                    <span>Фотограф</span>
+                                    <em>10 000 ₽</em>
+                                </label>
+                                <label class="bn-extra" data-extra="animator">
+                                    <input type="checkbox" value="animator" data-price="8000">
+                                    <span>Аниматор</span>
+                                    <em>8 000 ₽</em>
+                                </label>
+                                <label class="bn-extra" data-extra="cake">
+                                    <input type="checkbox" value="cake" data-price="2500">
+                                    <span>Праздничный торт</span>
+                                    <em>2 500 ₽</em>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="banquet-field">
+                            <label for="bnDate">Дата</label>
+                            <input type="date" id="bnDate">
+                        </div>
+
+                        <div class="banquet-field">
+                            <label for="bnName">Имя</label>
+                            <input type="text" id="bnName" placeholder="Как к вам обращаться">
+                        </div>
+
+                        <div class="banquet-field">
+                            <label for="bnPhone">Телефон</label>
+                            <input type="tel" id="bnPhone" placeholder="+7 (___) ___-__-__">
+                        </div>
+                    </div>
+
+                    <!-- ИТОГ -->
+                    <aside class="banquet-total">
+                        <h2>Расчёт</h2>
+
+                        <div class="bn-row">
+                            <span>Меню на гостя</span>
+                            <span id="bnPerPerson">—</span>
+                        </div>
+                        <div class="bn-row">
+                            <span>Гостей</span>
+                            <span id="bnGuestCount">—</span>
+                        </div>
+                        <div class="bn-row">
+                            <span>Меню всего</span>
+                            <span id="bnMenuSum">—</span>
+                        </div>
+                        <div class="bn-row">
+                            <span>Надбавка за зал</span>
+                            <span id="bnHallSum">—</span>
+                        </div>
+                        <div class="bn-row" id="bnDiscountRow" style="display:none">
+                            <span>Скидка</span>
+                            <span id="bnDiscountSum">—</span>
+                        </div>
+                        <div class="bn-row" id="bnExtrasRow" style="display:none">
+                            <span>Доп. услуги</span>
+                            <span id="bnExtrasSum">—</span>
+                        </div>
+
+                        <div class="bn-divider"></div>
+
+                        <div class="bn-total-row">
+                            <span>Итого</span>
+                            <strong id="bnTotal">0 ₽</strong>
+                        </div>
+                        <div class="bn-per-person" id="bnPerPersonTotal"></div>
+
+                        <div class="bn-disclaimer">
+                            <strong>Сумма предварительная.</strong>
+                            Окончательную стоимость согласуем индивидуально —
+                            с учётом даты, кухни и состава блюд.
+                        </div>
+
+                        <button type="button" class="btn btn-primary bn-submit" id="bnSubmit">
+                            Отправить заявку
+                        </button>
+                        <div class="bn-note" id="bnNote"></div>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© <span id="copyYear">2026</span> Точка Кипения — ресторан премиум-кухни</p>
+            <p>Медногорск, ул. Советская, 15 · +7 (353) 123-45-67</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js?v=20261212s"></script>
+    <script src="js/banquet.js?v=20261212s"></script>
+</body>
+</html>
