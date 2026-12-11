@@ -4090,9 +4090,11 @@
     inset: 0;
     z-index: 1200;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     padding: 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     background: rgba(15, 15, 15, 0.72);
     backdrop-filter: blur(6px);
     animation: omFade .22s ease;
@@ -4107,8 +4109,7 @@
     position: relative;
     width: 100%;
     max-width: 480px;
-    max-height: 90vh;
-    overflow-y: auto;
+    margin: auto;
     padding: 26px 28px 22px;
     border-radius: 18px;
     background: #1E1E1E;
@@ -4270,11 +4271,17 @@
 
 /* Низкие экраны: убираем то, без чего можно обойтись */
 @media (max-height: 520px) {
-    .om-modal   { padding: 18px 20px 16px; }
-    .om-icon    { display: none; }
-    .om-hint    { display: none; }
-    .om-title   { font-size: 19px; }
-    .om-actions { margin-top: 12px; }
+    .om-overlay  { padding: 8px; align-items: center; }
+    .om-modal    { padding: 14px 18px 12px; border-radius: 14px; }
+    .om-icon     { display: none; }
+    .om-hint     { display: none; }
+    .om-title    { font-size: 18px; margin-bottom: 4px; }
+    .om-sum      { font-size: 14px; margin-bottom: 2px; }
+    .om-label    { margin-bottom: 6px; font-size: 11px; }
+    .om-input    { padding: 10px 14px; font-size: 15px; }
+    .om-actions  { margin-top: 10px; gap: 7px; }
+    .om-btn      { padding: 10px 16px; font-size: 14px; }
+    .om-skip     { margin-top: 7px; font-size: 11px; }
 }
 
 @media (max-width: 380px) {
