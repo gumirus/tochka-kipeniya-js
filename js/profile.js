@@ -11,21 +11,22 @@
   const REVIEWS_KEY = 'tk_reviews';
 
   let session = null;
+  let isAdminMode = false;
 
   /* ---------- Инициализация ---------- */
   function init() {
     session = App.storage.get(SESSION_KEY, null);
 
-    /* Админ в клиентский профиль не ходит — у него своя панель */
+    /* Админ тоже может смотреть профиль — не выкидываем.
+       Вместо перекидки показываем ссылку «В админку». */
+    let isAdmin = false;
     if (session) {
       const users = App.storage.get(USERS_KEY, []);
       const me = users.find(u =>
         (u.login || '').toLowerCase() === (session.login || '').toLowerCase());
-      if (me && me.role === 'admin') {
-        location.replace('admin.html');
-        return;
-      }
+      isAdmin = !!(me && me.role === 'admin');
     }
+    isAdminMode = isAdmin;
 
 
     if (!session) {
@@ -62,13 +63,27 @@
 
   function fillUser() {
     const user = currentUser();
-    const name = user?.name || session.name || 'Гость';
+    const name = user?.name
+      || (isAdminMode ? 'Администратор' : (session.name || 'Гость'));
     const email = session.login || '';
     const since = user?.created ? App.formatDate(user.created.slice(0, 10)) : '';
 
     document.getElementById('userName').textContent = name;
     document.getElementById('userEmail').textContent = email;
     document.getElementById('userSince').textContent = since ? 'С нами с ' + since : '';
+
+    /* Админу — ссылка в панель управления (без принудительного перекидывания) */
+    if (isAdminMode) {
+      const emailEl = document.getElementById('userEmail');
+      if (emailEl && !document.getElementById('toAdminLink')) {
+        const a = document.createElement('a');
+        a.id = 'toAdminLink';
+        a.href = 'admin.html';
+        a.className = 'to-admin-link';
+        a.textContent = '⚙ В панель управления';
+        emailEl.insertAdjacentElement('afterend', a);
+      }
+    }
     const bioEl = document.getElementById('userBio');
     if (bioEl) {
       bioEl.textContent = user?.bio || '';

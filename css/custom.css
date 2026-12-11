@@ -4367,3 +4367,24 @@
     .po-marks { gap: 6px; }
     .po-guest { font-size: 10px; padding: 2px 7px; }
 }
+
+/* ---------- Ссылка «В панель управления» для админа ---------- */
+
+.to-admin-link {
+    display: inline-block;
+    margin: 8px 0 4px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #8A6E1F;
+    text-decoration: none;
+    background: rgba(212, 168, 83, 0.14);
+    border: 1px solid rgba(212, 168, 83, 0.42);
+    border-radius: 8px;
+    transition: background .18s, color .18s;
+}
+
+.to-admin-link:hover {
+    color: #6B5A1F;
+    background: rgba(212, 168, 83, 0.24);
+}
