@@ -4388,3 +4388,186 @@
     color: #6B5A1F;
     background: rgba(212, 168, 83, 0.24);
 }
+
+/* ============================================================
+   Вход без пароля в профиле + номер заказа
+   ============================================================ */
+
+.guest-label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #8A7A5C;
+    text-align: left;
+}
+
+.guest-input {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #2D2D2D;
+    background: #FAF8F4;
+    border: 1.5px solid #E0D8C8;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s;
+}
+
+.guest-input::placeholder { color: #A89E8C; }
+
+.guest-input:focus {
+    border-color: #D4A853;
+    box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.16);
+}
+
+.guest-input-error { border-color: #C62828; }
+
+.guest-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px 18px;
+    font-size: 15px;
+}
+
+.guest-btn-ghost {
+    background: #F2EDE4;
+    color: #6B5A3C;
+    border: 1px solid #E0D8C8;
+}
+
+.guest-btn-ghost:hover { background: #EAE3D6; }
+
+.guest-error {
+    margin-top: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #8C2B2B;
+    background: #FBEAEA;
+    border: 1px solid #F0C9C9;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.guest-or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0 4px;
+    color: #A89E8C;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.guest-or::before, .guest-or::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #E8E0D2;
+}
+
+.guest-links {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #A89E8C;
+}
+
+.guest-links a {
+    color: #B08A2E;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .18s;
+}
+
+.guest-links a:hover { border-bottom-color: #D4A853; }
+.guest-links span { margin: 0 8px; }
+
+/* ---------- Билет заказа ---------- */
+
+.ticket-status {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: #8A7A5C;
+}
+
+.ticket-items {
+    padding: 14px 0;
+    border-top: 1px dashed #E0D8C8;
+    border-bottom: 1px dashed #E0D8C8;
+    text-align: left;
+}
+
+.ticket-items .po-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 15px;
+    color: #3D3A33;
+}
+
+.ticket-total {
+    margin: 14px 0 10px;
+    font-size: 17px;
+    text-align: right;
+    color: #2D2D2D;
+}
+
+.ticket-total strong { color: #B08A2E; font-size: 19px; }
+
+.ticket-hint {
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #8A7A5C;
+}
+
+/* ---------- Номер заказа в модалке ---------- */
+
+.om-ticket {
+    margin: 16px 0 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(212, 168, 83, 0.10);
+    border: 1px dashed rgba(212, 168, 83, 0.5);
+}
+
+.om-ticket-label {
+    font-size: 11px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: #9A8560;
+}
+
+.om-ticket-no {
+    margin: 6px 0 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: #D4A853;
+}
+
+.om-copy {
+    padding: 7px 14px;
+    font-size: 12px;
+    font-family: inherit;
+    color: #8A7A5C;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 168, 83, 0.35);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .18s, color .18s;
+}
+
+.om-copy:hover { background: rgba(212, 168, 83, 0.18); color: #D4A853; }
+
+@media (max-height: 520px) {
+    .om-ticket { margin: 10px 0 8px; padding: 12px; }
+    .om-ticket-no { font-size: 26px; margin: 4px 0 8px; }
+}

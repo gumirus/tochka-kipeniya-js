@@ -174,9 +174,37 @@
     });
 
     btnSkip.addEventListener('click', () => {
-      input.value = '';
-      close();
-      App.toast(`Заказ №${order.id} оформлен как гость`);
+      // Гость: показываем номер заказа — по нему можно найти заказ позже
+      const body = overlay.querySelector('.om-modal');
+      body.innerHTML = `
+        <div class="om-icon">✓</div>
+        <h2 class="om-title">Заказ №${order.id} принят</h2>
+        <p class="om-sum">Сумма: <strong>${App.formatPrice(order.total)}</strong></p>
+        <div class="om-ticket">
+          <div class="om-ticket-label">Номер вашего заказа</div>
+          <div class="om-ticket-no" id="omOrderNo">${order.id}</div>
+          <button type="button" class="om-copy" id="omCopy">Скопировать номер</button>
+        </div>
+        <p class="om-hint">Запомните номер — по нему найдёте заказ в личном кабинете,
+          даже без телефона.</p>
+        <div class="om-actions">
+          <button type="button" class="om-btn om-btn-primary" id="omClose">Готово</button>
+        </div>`;
+
+      const copy = overlay.querySelector('#omCopy');
+      copy?.addEventListener('click', () => {
+        const text = String(order.id);
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => { copy.textContent = 'Скопировано ✓'; },
+            () => { copy.textContent = text; }
+          );
+        } else {
+          copy.textContent = text;
+        }
+      });
+
+      overlay.querySelector('#omClose')?.addEventListener('click', close);
     });
 
     // Enter в поле — «в профиль»

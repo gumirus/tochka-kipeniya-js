@@ -35,6 +35,7 @@
       const logout = document.getElementById('logoutBtn');
       if (logout) logout.textContent = 'Войти';
       if (logout) logout.href = 'login.html';
+      bindGuestLogin();
       return;
     }
 
@@ -200,7 +201,124 @@
     });
   }
 
-  /* ---------- Вкладка из ссылки (?tab=orders) ---------- */
+  /* ---------- Вход без пароля: по контакту или номеру заказа ---------- */
+
+  /** Приводит телефон к виду +7 (999) 123-45-67, почту — к нижнему регистру */
+  function normalizeContact(raw) {
+    const v = (raw || '').trim();
+    if (!v) return '';
+    if (v.includes('@')) return v.toLowerCase();
+    let d = v.replace(/\D/g, '');
+    if (d.length === 11 && d[0] === '8') d = '7' + d.slice(1);
+    if (d.length === 10) d = '7' + d;
+    if (d.length === 11 && d[0] === '7') {
+      return `+7 (${d.slice(1, 4)}) ${d.slice(4, 7)}-${d.slice(7, 9)}-${d.slice(9, 11)}`;
+    }
+    return v;
+  }
+
+  function bindGuestLogin() {
+    const btn = document.getElementById('guestLoginBtn');
+    const input = document.getElementById('guestContact');
+    const err = document.getElementById('guestError');
+    if (!btn || !input) return;
+
+    function fail(msg) {
+      if (!err) return;
+      err.textContent = msg;
+      err.hidden = false;
+      input.classList.add('guest-input-error');
+    }
+
+    function tryLogin() {
+      const norm = normalizeContact(input.value);
+      if (!norm) { fail('Введите телефон или почту'); return; }
+
+      const users = App.storage.get(USERS_KEY, []);
+      const orders = App.storage.get('tk_orders', []);
+
+      // 1. Есть аккаунт с таким контактом
+      let user = users.find(u =>
+        (u.login || '').toLowerCase() === norm.toLowerCase() ||
+        (u.contact || '').toLowerCase() === norm.toLowerCase());
+
+      // 2. Аккаунта нет, но есть заказы с этим контактом — создаём аккаунт
+      if (!user) {
+        const hasOrders = orders.some(o =>
+          (o.login || '').toLowerCase() === norm.toLowerCase() ||
+          (o.contact || '').toLowerCase() === norm.toLowerCase());
+        if (hasOrders) {
+          user = {
+            name: 'Клиент', login: norm, contact: norm,
+            contactKind: norm.includes('@') ? 'email' : 'phone',
+            created: new Date().toISOString(), auto: true
+          };
+          users.push(user);
+          App.storage.set(USERS_KEY, users);
+        }
+      }
+
+      if (!user) {
+        fail('Такого контакта у нас нет. Проверьте написание или оформите заказ.');
+        return;
+      }
+
+      App.storage.set(SESSION_KEY, { name: user.name, login: user.login });
+      App.toast('Добро пожаловать!');
+      setTimeout(() => location.reload(), 400);
+    }
+
+    btn.addEventListener('click', tryLogin);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); tryLogin(); }
+    });
+    input.addEventListener('input', () => {
+      if (err) err.hidden = true;
+      input.classList.remove('guest-input-error');
+    });
+
+    /* Поиск по номеру заказа */
+    const orderBtn = document.getElementById('guestOrderBtn');
+    const orderInput = document.getElementById('guestOrderNo');
+    if (!orderBtn || !orderInput) return;
+
+    function findByNumber() {
+      const num = (orderInput.value || '').trim().replace(/^№/, '');
+      if (!num) { fail('Введите номер заказа'); orderInput.focus(); return; }
+      const orders = App.storage.get('tk_orders', []);
+      const order = orders.find(o => String(o.id) === num);
+      if (!order) {
+        fail(`Заказ №${num} не найден в этом браузере. Заказы хранятся на устройстве, где их оформляли.`);
+        return;
+      }
+      // Показываем заказ без создания аккаунта
+      showOrderTicket(order);
+    }
+
+    orderBtn.addEventListener('click', findByNumber);
+    orderInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); findByNumber(); }
+    });
+  }
+
+  /** Показывает один заказ на месте формы входа */
+  function showOrderTicket(order) {
+    const guest = document.getElementById('guestView');
+    if (!guest) return;
+    const card = guest.querySelector('.guest-card');
+    const items = (order.items || []).map(i =>
+      `<div class="po-item"><span>${App.escapeHtml(i.name)} × ${i.qty}</span>
+        <span>${App.formatPrice(i.price * i.qty)}</span></div>`).join('');
+
+    card.innerHTML = `
+      <div class="guest-icon">🧾</div>
+      <h2>Заказ №${order.id}</h2>
+      <p class="ticket-status">${order.status || 'Принят'} · ${App.formatDate((order.created || '').slice(0, 10))}</p>
+      <div class="ticket-items">${items}</div>
+      <div class="ticket-total">Итого: <strong>${App.formatPrice(order.total)}</strong></div>
+      <p class="ticket-hint">Чтобы видеть этот заказ всегда, укажите контакт при следующем заказе.</p>
+      <a href="menu.html" class="btn">В меню</a>`;
+  }
   function activateTabFromUrl() {
     const tab = new URLSearchParams(location.search).get('tab');
     if (!tab) return;

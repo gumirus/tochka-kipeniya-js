@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Личный кабинет — Точка Кипения</title>
-    <link rel="stylesheet" href="css/base.css?v=20261212z">
-    <link rel="stylesheet" href="css/layout.css?v=20261212z">
-    <link rel="stylesheet" href="css/components.css?v=20261212z">
-    <link rel="stylesheet" href="css/sections.css?v=20261212z">
-    <link rel="stylesheet" href="css/responsive.css?v=20261212z">
-    <link rel="stylesheet" href="css/custom.css?v=20261212z">
+    <link rel="stylesheet" href="css/base.css?v=20261213a">
+    <link rel="stylesheet" href="css/layout.css?v=20261213a">
+    <link rel="stylesheet" href="css/components.css?v=20261213a">
+    <link rel="stylesheet" href="css/sections.css?v=20261213a">
+    <link rel="stylesheet" href="css/responsive.css?v=20261213a">
+    <link rel="stylesheet" href="css/custom.css?v=20261213a">
     <link rel="icon" type="image/svg+xml" href="images/logo.svg">
 </head>
 <body>
@@ -46,9 +46,36 @@
     <div class="profile-guest" id="guestView" style="display:none">
         <div class="guest-card">
             <div class="guest-icon">🔒</div>
-            <h2>Требуется вход</h2>
-            <p>Чтобы открыть личный кабинет, войдите или зарегистрируйтесь.</p>
-            <a href="login.html" class="btn">Войти</a>
+            <h2>Вход в личный кабинет</h2>
+            <p>Уже заказывали? Введите телефон или почту — откроем ваши заказы
+               без пароля.</p>
+
+            <div class="guest-login">
+                <label class="guest-label" for="guestContact">Телефон или почта</label>
+                <input type="text" id="guestContact" class="guest-input"
+                       placeholder="+7 (999) 123-45-67 или mail@example.com"
+                       autocomplete="tel">
+                <button type="button" class="btn guest-btn" id="guestLoginBtn">
+                    Открыть мои заказы
+                </button>
+
+                <div class="guest-or"><span>или</span></div>
+
+                <label class="guest-label" for="guestOrderNo">Номер заказа</label>
+                <input type="text" id="guestOrderNo" class="guest-input"
+                       placeholder="например 2455" inputmode="numeric">
+                <button type="button" class="btn guest-btn guest-btn-ghost" id="guestOrderBtn">
+                    Найти заказ по номеру
+                </button>
+
+                <div class="guest-error" id="guestError" hidden></div>
+            </div>
+
+            <div class="guest-links">
+                <a href="login.html">Войти с паролем</a>
+                <span>·</span>
+                <a href="menu.html">Сделать заказ</a>
+            </div>
         </div>
     </div>
 
@@ -202,7 +229,7 @@
     </div>
 </footer>
 
-<script src="js/app.js?v=20261212z"></script>
-<script src="js/profile.js?v=20261212z"></script>
+<script src="js/app.js?v=20261213a"></script>
+<script src="js/profile.js?v=20261213a"></script>
 </body>
 </html>
