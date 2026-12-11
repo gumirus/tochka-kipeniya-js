@@ -165,7 +165,7 @@
         App.toast('Заказ сохранён. Укажите контакт, чтобы видеть его в профиле', 'error');
       }
       close();
-      location.href = 'profile.html';
+      location.href = 'profile.html?tab=orders';
     });
 
     btnContinue.addEventListener('click', () => {

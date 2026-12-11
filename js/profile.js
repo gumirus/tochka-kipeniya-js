@@ -46,6 +46,7 @@
     renderBookings();
     renderOrders();
     renderReviews();
+    activateTabFromUrl();
     bindNewBooking();
     fillSettings();
     bindSettings();
@@ -182,6 +183,18 @@
         document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
       });
     });
+  }
+
+  /* ---------- Вкладка из ссылки (?tab=orders) ---------- */
+  function activateTabFromUrl() {
+    const tab = new URLSearchParams(location.search).get('tab');
+    if (!tab) return;
+    const btn = document.querySelector(`.profile-tab[data-tab="${tab}"]`);
+    if (!btn) return;
+    document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.profile-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + tab)?.classList.add('active');
   }
 
   /* ---------- Бронирования ---------- */
@@ -424,18 +437,30 @@
       return !ol;
     });
 
+    // Заказы, оформленные без контакта — их можно привязать к аккаунту
+    const unlinked = login ? all.filter(o => !o.login) : [];
+    const bannerHtml = unlinked.length ? `
+      <div class="orders-banner">
+        <div class="ob-text">
+          <strong>Есть ${unlinked.length} ${App.plural(unlinked.length,'заказ','заказа','заказов')} без контакта</strong>
+          <span>Оформили как гость. Привязать к вашему аккаунту?</span>
+        </div>
+        <button type="button" class="ob-btn" id="linkGuestOrders">Привязать</button>
+      </div>` : '';
+
     if (!orders.length) {
-      box.innerHTML = `
+      box.innerHTML = bannerHtml + `
         <div class="empty-block">
           <div class="empty-icon">🛒</div>
           <h3>Заказов пока нет</h3>
           <p>Выберите блюда в меню и оформите заказ</p>
           <a href="menu.html" class="btn">Перейти в меню</a>
         </div>`;
+      bindLinkGuest(box);
       return;
     }
 
-    box.innerHTML = orders
+    box.innerHTML = bannerHtml + orders
       .sort((a, b) => (b.created || '').localeCompare(a.created || ''))
       .map(o => `
         <div class="profile-order">
@@ -452,6 +477,29 @@
           </div>
           <div class="po-total">Итого: <strong>${App.formatPrice(o.total)}</strong></div>
         </div>`).join('');
+
+    bindLinkGuest(box);
+  }
+
+  /** Кнопка «Привязать» гостевые заказы к текущему аккаунту */
+  function bindLinkGuest(box) {
+    const btn = box.querySelector('#linkGuestOrders');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const all = App.storage.get('tk_orders', []);
+      let n = 0;
+      all.forEach(o => {
+        if (!o.login) {
+          o.login = session.login;
+          o.contact = session.login;
+          o.user = session.name || 'Клиент';
+          n++;
+        }
+      });
+      App.storage.set('tk_orders', all);
+      App.toast(`Привязано ${n} ${App.plural(n,'заказ','заказа','заказов')}`, 'success');
+      renderOrders();
+    });
   }
 
   document.addEventListener('DOMContentLoaded', init);
