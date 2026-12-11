@@ -4080,3 +4080,206 @@
     display: block;
     margin-bottom: 3px;
 }
+
+/* ============================================================
+   Модалка подтверждения заказа + авторегистрация
+   ============================================================ */
+
+.om-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 15, 15, 0.72);
+    backdrop-filter: blur(6px);
+    animation: omFade .22s ease;
+}
+
+@keyframes omFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.om-modal {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px 28px 22px;
+    border-radius: 18px;
+    background: #1E1E1E;
+    border: 1px solid rgba(212, 168, 83, 0.28);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    color: #F8F5F0;
+    text-align: center;
+    animation: omRise .28s cubic-bezier(.2, .9, .3, 1.1);
+}
+
+@keyframes omRise {
+    from { opacity: 0; transform: translateY(18px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.om-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1E1E1E;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E8C777, #D4A853);
+    box-shadow: 0 8px 24px rgba(212, 168, 83, 0.4);
+}
+
+.om-title {
+    margin: 0 0 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #F8F5F0;
+}
+
+.om-sum {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: #B9AE9C;
+}
+
+.om-sum strong {
+    color: #D4A853;
+    font-size: 20px;
+}
+
+.om-hint {
+    margin: 14px 0 22px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #9C9384;
+}
+
+.om-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #D4A853;
+    text-align: left;
+}
+
+.om-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #F8F5F0;
+    background: #2A2A2A;
+    border: 1.5px solid #3A3A3A;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s;
+}
+
+.om-input::placeholder { color: #6E6858; }
+
+.om-input:focus {
+    border-color: #D4A853;
+    box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.16);
+}
+
+.om-input.om-input-error {
+    border-color: #C62828;
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.18);
+}
+
+.om-error {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #EF6B6B;
+    text-align: left;
+}
+
+.om-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.om-btn {
+    padding: 14px 20px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform .12s, background .18s, box-shadow .18s;
+}
+
+.om-btn:active { transform: scale(.98); }
+
+.om-btn-primary {
+    color: #1E1E1E;
+    background: linear-gradient(135deg, #E8C777, #D4A853);
+    box-shadow: 0 6px 18px rgba(212, 168, 83, 0.28);
+}
+
+.om-btn-primary:hover { background: linear-gradient(135deg, #EED48C, #c49a3f); }
+
+.om-btn-ghost {
+    color: #D9D2C5;
+    background: #2E2E2E;
+    border: 1px solid #3D3D3D;
+}
+
+.om-btn-ghost:hover { background: #363636; }
+
+.om-skip {
+    margin-top: 16px;
+    padding: 6px 4px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #8A8274;
+    background: none;
+    border: none;
+    border-bottom: 1px dashed transparent;
+    cursor: pointer;
+    transition: color .18s, border-color .18s;
+}
+
+.om-skip:hover {
+    color: #B9AE9C;
+    border-bottom-color: #5A5346;
+}
+
+@media (max-width: 520px) {
+    .om-modal { padding: 24px 20px 20px; border-radius: 16px; }
+    .om-title { font-size: 21px; }
+    .om-icon  { width: 46px; height: 46px; font-size: 24px; }
+}
+
+/* Низкие экраны: убираем то, без чего можно обойтись */
+@media (max-height: 520px) {
+    .om-modal   { padding: 18px 20px 16px; }
+    .om-icon    { display: none; }
+    .om-hint    { display: none; }
+    .om-title   { font-size: 19px; }
+    .om-actions { margin-top: 12px; }
+}
+
+@media (max-width: 380px) {
+    .om-overlay { padding: 12px; }
+    .om-title { font-size: 19px; }
+    .om-sum { font-size: 15px; }
+    .om-btn { padding: 13px 16px; font-size: 15px; }
+}

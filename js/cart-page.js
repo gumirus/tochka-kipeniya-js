@@ -116,13 +116,11 @@
     App.storage.set(CART_KEY, []);
     render();
 
-    App.toast(`Заказ №${order.id} оформлен на ${App.formatPrice(order.total)}`, 'success');
-
-    setTimeout(() => {
-      if (confirm(`Заказ №${order.id} принят.\n\nПерейти в личный кабинет?`)) {
-        location.href = 'profile.html';
-      }
-    }, 700);
+    if (window.OrderModal) {
+      OrderModal.show(order);
+    } else {
+      App.toast(`Заказ №${order.id} оформлен на ${App.formatPrice(order.total)}`, 'success');
+    }
   }
 
   function init() {

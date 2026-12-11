@@ -414,7 +414,16 @@
     const box = document.getElementById('ordersList');
     if (!box) return;
 
-    const orders = App.storage.get('tk_orders', []);
+    const all = App.storage.get('tk_orders', []);
+    // Показываем только заказы текущего пользователя (по контакту),
+    // а без сессии — гостевые (без привязки).
+    const login = (session?.login || '').toLowerCase();
+    const orders = all.filter(o => {
+      const ol = (o.login || '').toLowerCase();
+      if (login) return ol === login;
+      return !ol;
+    });
+
     if (!orders.length) {
       box.innerHTML = `
         <div class="empty-block">

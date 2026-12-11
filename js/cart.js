@@ -144,14 +144,12 @@
     renderCart();
     closePanel();
 
-    App.toast(`Заказ №${order.id} оформлен!`, 'success');
-
-    /* Предложение посмотреть в профиле */
-    setTimeout(() => {
-      if (confirm(`Заказ №${order.id} на ${App.formatPrice(order.total)} принят.\n\nПерейти в профиль?`)) {
-        location.href = 'profile.html';
-      }
-    }, 600);
+    /* Красивая модалка вместо тоста: она сама сообщает об успехе */
+    if (window.OrderModal) {
+      OrderModal.show(order);
+    } else {
+      App.toast(`Заказ №${order.id} оформлен!`, 'success');
+    }
   }
 
   /* ---------- Панель ---------- */
