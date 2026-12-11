@@ -4340,3 +4340,30 @@
     .orders-banner { flex-direction: column; align-items: flex-start; gap: 12px; }
     .ob-btn { width: 100%; }
 }
+
+/* ---------- Метки в карточке заказа ---------- */
+
+.po-marks {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.po-guest {
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: #8A6E1F;
+    background: rgba(212, 168, 83, 0.18);
+    border: 1px solid rgba(212, 168, 83, 0.45);
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+    .po-marks { gap: 6px; }
+    .po-guest { font-size: 10px; padding: 2px 7px; }
+}

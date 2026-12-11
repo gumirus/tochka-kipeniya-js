@@ -428,17 +428,18 @@
     if (!box) return;
 
     const all = App.storage.get('tk_orders', []);
-    // Показываем только заказы текущего пользователя (по контакту),
-    // а без сессии — гостевые (без привязки).
     const login = (session?.login || '').toLowerCase();
-    const orders = all.filter(o => {
+
+    // Свои заказы (по контакту)
+    const mine = all.filter(o => {
       const ol = (o.login || '').toLowerCase();
       if (login) return ol === login;
       return !ol;
     });
-
-    // Заказы, оформленные без контакта — их можно привязать к аккаунту
+    // Гостевые заказы без контакта — показываем тоже, с меткой
     const unlinked = login ? all.filter(o => !o.login) : [];
+    const orders = [...mine, ...unlinked];
+
     const bannerHtml = unlinked.length ? `
       <div class="orders-banner">
         <div class="ob-text">
@@ -466,7 +467,10 @@
         <div class="profile-order">
           <div class="po-head">
             <div class="po-number">Заказ №${o.id}</div>
-            <span class="po-status">${o.status || 'Принят'}</span>
+            <div class="po-marks">
+              ${!o.login ? '<span class="po-guest">без контакта</span>' : ''}
+              <span class="po-status">${o.status || 'Принят'}</span>
+            </div>
           </div>
           <div class="po-items">
             ${(o.items || []).map(i => `
